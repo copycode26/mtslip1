@@ -1,0 +1,53 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Simple Registration</title>
+  </head>
+  <body>
+    <h2>Registration Form</h2>
+
+    <form id="form">
+      Name: <input type="text" id="name" /><br /><br />
+      Email: <input type="text" id="email" /><br /><br />
+      Password: <input type="password" id="password" /><br /><br />
+      Phone: <input type="text" id="phone" /><br /><br />
+      
+      <button type="submit">Submit</button>
+    </form>
+
+    <p id="msg" style="color: red"></p>
+  </body>
+  <script>
+
+    document.getElementById("form").addEventListener("submit", function (e) 
+    {
+      e.preventDefault();
+
+      let name = document.getElementById("name").value;
+      let email = document.getElementById("email").value;
+      let password = document.getElementById("password").value;
+      let phone = document.getElementById("phone").value;
+
+      let msg = "";
+
+      if (name === "" || email === "" || password === "" || phone === "") 
+      {
+        msg = "All fields are required!";
+      } else if (!email.includes("@")) 
+      {
+        msg = "Invalid email!";
+      } else if (password.length < 6) 
+      {
+        msg = "Password must be 6 characters!";
+      } else if (phone.length != 10) 
+      {
+        msg = "Phone must be 10 digits!";
+      } else 
+      {
+        msg = "Registration Successful!";
+      }
+
+      document.getElementById("msg").innerText = msg;
+    });
+  </script>
+</html>
